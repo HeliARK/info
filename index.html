@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeliARK｜建置中</title>
+  <meta name="description" content="heliark.tw 網站建置中，即將上線。" />
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --card: #131822;
+      --text: #eef2f7;
+      --muted: #9aa5b4;
+      --accent: #e6b85c;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(230, 184, 92, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 520px;
+      padding: 44px 36px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(230, 184, 92, 0.35);
+      background: rgba(230, 184, 92, 0.08);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+    .contact {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .contact:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: rgba(154, 165, 180, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">Under Construction</div>
+    <h1>日光行舟 HeliARK</h1>
+    <p>網站正在整理與建置中，很快就會以完整樣貌上線。
+  </main>
+</body>
+</html>
