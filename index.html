@@ -136,7 +136,8 @@ h1{margin:4px 0 2px;line-height:1.2}
 .say.l::before,.say.l::after{left:100%;clip-path:polygon(100% 50%,0 0,0 100%)}
 .say.l::after{margin-left:-2px}
 .wrap:has(#lamp:hover,#lamp:focus-visible) .say.r,.wrap:has(#env:hover,#env:focus-visible) .say.l{opacity:1;scale:1}
-@media (hover:none){.say{visibility:hidden}.stage{margin-top:28px}.orb{width:180px;height:180px;margin:-90px}}
+@media (hover:none){.say{display:none}.stage{margin-top:12px}.orb{width:160px;height:160px;margin:-80px;touch-action:pan-y}}
+@media (hover:none) and (max-width:699px){.wrap{overflow:clip}}
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){.say{transition:none}}
 .post #env{top:12px}
@@ -159,7 +160,7 @@ html:not(.star-bg) .chart,.star-bg .clouds{display:none}
 .chart{animation:none}
 .chart g{animation:turn 240s linear infinite}
 .chart{opacity:.38}
-.star-bg .port{-webkit-text-stroke:2.5px #fffaea;paint-order:stroke fill}
+.port{-webkit-text-stroke:2.5px #fffaea;paint-order:stroke fill;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff,0 0 14px #fff}
 .star-bg .port:not(:hover,:focus-visible,.on) svg{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px #fff) drop-shadow(0 0 12px #ffd056)}
 #sky{left:-100px;top:-160px;width:calc(100% + 200px);height:calc(100% + 320px);z-index:-1;pointer-events:none}
 .post .sea i{left:0;background-position-x:0;animation-name:sail-tall}
@@ -466,7 +467,7 @@ function size() {
   const d = devicePixelRatio || 1; W = c.clientWidth; H = c.clientHeight;
   c.width = W*d; c.height = H*d; g.setTransform(d, 0, 0, d, 0, 0);
   const bw = Math.max(...[...document.querySelectorAll('.say')].map(el => el.offsetWidth));
-  K = matchMedia('(hover: none)').matches ? Math.min(1.35, c.parentElement.clientWidth / 250)   // 手機沒有氣泡，太陽放大
+  K = matchMedia('(hover: none)').matches ? Math.min(1.15, c.parentElement.clientWidth / 290)   // 手機沒有氣泡，太陽放大
     : Math.min(1, (c.parentElement.clientWidth/2 - bw - 10) / 124);
   $('stage').style.setProperty('--gap', 124*K + 10 + 'px');
   draw();
@@ -495,7 +496,13 @@ function hold() {
   if (still && !running) { running = true; (function step() { tick(); draw(); if (holding || charge || vis > .005) requestAnimationFrame(step); else running = false; })(); }
 }
 const release = () => { if (!auto) holding = false; };
-orb.onpointerdown = e => { if (e.button) return; auto = false; orb.setPointerCapture(e.pointerId); hold(); };
+// 手機：籤出現後，點任何地方只收起籤（不觸發下面的連結）
+let closingTap = false;
+addEventListener('pointerdown', () => { closingTap = matchMedia('(hover: none)').matches && $('slip').classList.contains('show'); }, true);
+addEventListener('click', e => {   // 抽籤那一下放開手指時，不要把剛出現的籤關掉
+  if (!closingTap && matchMedia('(hover: none)').matches && $('slip').contains(e.target)) e.stopPropagation(); }, true);
+addEventListener('click', e => { if (!closingTap) return; closingTap = false; e.preventDefault(); e.stopPropagation(); $('slip').classList.remove('show'); }, true);
+orb.onpointerdown = e => { if (e.button || closingTap) return; auto = false; orb.setPointerCapture(e.pointerId); hold(); };
 orb.onpointerup = orb.onpointercancel = release;
 orb.oncontextmenu = e => e.preventDefault();
 orb.onclick = e => { if (!e.detail) { auto = true; hold(); } };   
