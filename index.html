@@ -236,6 +236,9 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:col
 .port.off svg{transform:scale(.62)!important;filter:none!important;opacity:.6}
 .port.off .star{fill:#b5a892!important;animation:none!important;transform:none!important;filter:none!important}
 .port.off :is(.halo,.glint,.spark){display:none}
+.clouds{bottom:auto;height:100vh;height:100lvh}
+@media (max-width:699px){.post .sea{margin-inline:-56px}.post .sea i{-webkit-mask:linear-gradient(90deg,#0000,#000 110px,#000 calc(100% - 110px),#0000);mask:linear-gradient(90deg,#0000,#000 110px,#000 calc(100% - 110px),#0000)}}
+@media (hover:none) and (max-width:699px){.port span{display:block;line-height:28px;margin-top:-12px}.port:nth-child(even){display:flex;flex-direction:column-reverse;align-self:start;margin-top:-16px}.port:nth-child(even) svg{margin:0 auto}.port:nth-child(even) span{margin:0 0 -12px}.port:is(:hover,:focus-visible,.on) svg{transform:scale(.8)}}
 </style>
 <script>document.documentElement.classList.toggle('star-bg', location.hash==='#star' || (location.hash!=='#cloud' && Math.random()<.5));</script>
 </head><body>
